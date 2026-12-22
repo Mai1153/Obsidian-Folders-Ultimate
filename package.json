@@ -1,0 +1,49 @@
+{
+	"name": "obsidian-folders-ultimate",
+	"version": "1.0.0",
+	"description": "Obsidian file explorer: custom sorting, pinning, hiding, icons and colors",
+	"author": "Mai1153",
+	"license": "MIT",
+	"repository": "https://github.com/Mai1153/Obsidian-Folders-Ultimate",
+	"homepage": "https://github.com/Mai1153/Obsidian-Folders-Ultimate",
+	"bugs": "https://github.com/Mai1153/Obsidian-Folders-Ultimate/issues",
+	"keywords": [
+		"obsidian",
+		"obsidian-plugin",
+		"file-explorer",
+		"custom-sorting",
+		"folder-icons",
+		"folder-colors"
+	],
+	"trustedDependencies": [
+		"obsidian-typings"
+	],
+	"type": "module",
+	"main": "main.js",
+	"scripts": {
+		"dev": "tsdown -w",
+		"build": "tsdown",
+		"lint": "bun check && eslint"
+	},
+	"devDependencies": {
+		"@eslint-react/eslint-plugin": "^5.30.8",
+		"@kh4f/eslint-config": "^0.9.2",
+		"@tsdown/css": "^0.23.8",
+		"@types/bun": "^1.4.5",
+		"@types/react-dom": "^19.3.0",
+		"eslint": "^10.16.0",
+		"eslint-plugin-obsidianmd": "^0.6.0",
+		"eslint-plugin-react-hooks": "^7.1.1",
+		"obsidian": "^1.16.0",
+		"obsidian-typings": "^6.64.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"tsdown": "^0.23.8",
+		"typescript": "^6.0.3",
+		"voicss": "^0.2.1",
+		"voicss-eslint": "^0.3.2"
+	},
+	"overrides": {
+		"minimatch": "^11.0.10"
+	}
+}

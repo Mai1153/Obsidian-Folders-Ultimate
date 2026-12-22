@@ -1,0 +1,10 @@
+{
+	"id": "folders-ultimate",
+	"name": "Folders Ultimate",
+	"version": "1.0.0",
+	"description": "The all-in-one file explorer: custom sorting, pinning and hiding, plus icons and colors for every folder and note.",
+	"author": "Mai1153",
+	"authorUrl": "https://github.com/Mai1153",
+	"minAppVersion": "1.13.0",
+	"isDesktopOnly": false
+}

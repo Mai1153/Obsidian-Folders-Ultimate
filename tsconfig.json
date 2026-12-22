@@ -1,0 +1,10 @@
+{
+	"compilerOptions": {
+		"skipLibCheck": true,
+		"verbatimModuleSyntax": true,
+		"types": ["bun"],
+		"paths": { "@/*": ["./src/*"] },
+		"jsx": "react-jsx"
+	},
+	"include": ["**/*.ts", "**/*.tsx"]
+}

@@ -1,0 +1,32 @@
+name: cd
+
+on:
+  push:
+    tags: '*.*.*'
+
+jobs:
+  cd:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      attestations: write
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+
+      - run: bun i
+      - run: bun lint
+      - run: bun run build
+
+      - uses: actions/attest@v4
+        with:
+          subject-path: manifest.json, main.js, styles.css
+      - run: |
+          awk '/^## /{found++; next} found==1' CHANGELOG.md |
+            gh release create $TAG --title $TAG --draft --notes-file - \
+              manifest.json main.js styles.css
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
