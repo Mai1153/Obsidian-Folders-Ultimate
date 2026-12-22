@@ -1,8 +1,15 @@
 name: cd
 
+# Creates a draft release for the version in manifest.json, with main.js, manifest.json and styles.css.
+# Runs on a pushed version tag, on a push to main that changes manifest.json, or by hand.
+# Nothing happens when a release for that version already exists.
+
 on:
   push:
     tags: '*.*.*'
+    branches: main
+    paths: manifest.json
+  workflow_dispatch:
 
 jobs:
   cd:
@@ -12,21 +19,36 @@ jobs:
       attestations: write
       contents: write
     env:
-      TAG: ${{ github.ref_name }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
 
-      - run: bun i
-      - run: bun lint
-      - run: bun run build
+      - name: Read version
+        id: version
+        run: |
+          TAG=$(jq -r .version manifest.json)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release $TAG already exists, skipping"
+          fi
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.version.outputs.exists != 'true'
+
+      - if: steps.version.outputs.exists != 'true'
+        run: bun i && bun lint && bun run build
 
       - uses: actions/attest@v4
+        if: steps.version.outputs.exists != 'true'
         with:
           subject-path: manifest.json, main.js, styles.css
-      - run: |
-          awk '/^## /{found++; next} found==1' CHANGELOG.md |
-            gh release create $TAG --title $TAG --draft --notes-file - \
-              manifest.json main.js styles.css
+
+      - name: Create draft release
+        if: steps.version.outputs.exists != 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          awk -v tag="$TAG" '/^## /{found = ($2 == tag); next} found' CHANGELOG.md |
+            gh release create "$TAG" --title "$TAG" --draft --target "$GITHUB_SHA" --notes-file - \
+              manifest.json main.js styles.css
